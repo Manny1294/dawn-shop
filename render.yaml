@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: dawn-shop-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      # These are the "bad" values. Fixing them is the on-camera work.
+      - key: CACHE_MAX_ENTRIES
+        value: "0"
+      - key: SESSION_TTL_SECONDS
+        value: "0"
+      - key: PAGE_SIZE
+        value: "0"
+      - key: MEMORY_SOFT_LIMIT_MB
+        value: "300"
